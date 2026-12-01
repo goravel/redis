@@ -7,7 +7,7 @@ toolchain go1.27.4
 require (
 	github.com/dave/dst v0.28.0
 	github.com/goravel/framework v1.18.1-0.20261125034939-9193b0c282e1
-	github.com/redis/go-redis/v9 v9.23.0
+	github.com/redis/go-redis/v9 v9.24.1
 	github.com/spf13/cast v1.10.0
 	github.com/stretchr/testify v1.12.1
 	github.com/subosito/gotenv v1.6.0
