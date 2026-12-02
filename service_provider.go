@@ -18,6 +18,8 @@ const (
 
 var App foundation.Application
 
+var _ foundation.ServiceProviderWithFlushState = (*ServiceProvider)(nil)
+
 type ServiceProvider struct {
 }
 
@@ -70,4 +72,11 @@ func (r *ServiceProvider) Register(app foundation.Application) {
 
 func (r *ServiceProvider) Boot(app foundation.Application) {
 
+}
+
+// FlushState closes every cached client and empties the client cache. Cache,
+// queue, or session instances resolved before the refresh hold closed clients
+// afterwards, as the flush hook contract states.
+func (r *ServiceProvider) FlushState(foundation.Application) {
+	flushClients()
 }

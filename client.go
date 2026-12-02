@@ -50,6 +50,23 @@ func GetClient(config config.Config, connection string) (redis.UniversalClient, 
 	return newClient, nil
 }
 
+// flushClients closes every cached client and empties the cache. It holds the
+// cache lock, so a lookup that waits for the lock creates its client after the
+// flush. A close error prints a warning and does not stop the flush.
+func flushClients() {
+	mu.Lock()
+	defer mu.Unlock()
+
+	clients.Range(func(key, value any) bool {
+		if err := value.(redis.UniversalClient).Close(); err != nil {
+			color.Warningf("Failed to close redis connection [%v] : %s\n", key, err)
+		}
+		clients.Delete(key)
+
+		return true
+	})
+}
+
 // createClient initializes a new Redis client based on configuration.
 // It performs a PING check to ensure connectivity.
 func createClient(config config.Config, connection string) (redis.UniversalClient, error) {
